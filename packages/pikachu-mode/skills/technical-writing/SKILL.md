@@ -1,9 +1,12 @@
 ---
 name: technical-writing
 description: "Layered technical-writing standard: Diátaxis structure, Google developer style sentences, STE instruction rules, Global English syntax. Use for /technical-writing or when writing or reviewing docs, RFCs, readmes, PR descriptions, or commit messages."
+disable-model-invocation: true
 ---
 
 # Technical writing
+
+**Explicit only.** go-pikachu loads this skill only when the request or the selected playbook names it. Pi model auto-selection never starts it.
 
 When the request names a directory, that directory is the only codebase. Read and write files there. Do not read its parent, sibling directories, or a launch brief unless the request names that path.
 

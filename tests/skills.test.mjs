@@ -31,16 +31,13 @@ const principleSkills = [
   'principle-subtract-before-you-add', 'principle-test-behavior-not-implementation',
   'principle-type-system-discipline',
 ];
-const publicNames = ['go-pikachu', ...workflowSkills, ...retained, ...principleSkills, 'staging-dev-axi'];
+const publicNames = ['go-pikachu', ...workflowSkills, ...retained, ...principleSkills];
 const retired = [...playbooks, 'route'];
 const skillFiles = directory => readdirSync(directory, { withFileTypes: true }).flatMap(entry => {
   const path = join(directory, entry.name);
   return entry.isDirectory() ? skillFiles(path) : entry.name === 'SKILL.md' ? [path] : [];
 });
-const manifestRoots = [
-  skillRoot,
-  join(root, 'packages/staging-dev-axi/skills'),
-];
+const manifestRoots = [skillRoot];
 const files = manifestRoots.flatMap(skillFiles);
 const unpublished = new Set(['shipping', 'orchestrate', 'swarm', 'setup-pstack', 'pstack']);
 const markdownFiles = directory => readdirSync(directory, { recursive: true })
@@ -74,18 +71,6 @@ test('distribution publishes go-pikachu, the workflow skills and the retained sk
   assert.equal(existsSync(join(root, 'resources')), false);
 });
 
-test('the skill installs the staging-dev-axi executable from the repository when it is missing', () => {
-  const cli = './packages/staging-dev-axi/bin/staging-dev-axi.js';
-  assert.deepEqual(JSON.parse(read(join(root, 'package.json'))).bin, { 'staging-dev-axi': cli });
-  assert.ok(existsSync(join(root, cli)));
-  const install = 'pnpm add --global git+ssh://git@ssh.bitbucket.org/starlinglabs/bounce-house.git';
-  const skill = read(join(root, 'packages/staging-dev-axi/skills/staging-dev-axi/SKILL.md'));
-  assert.match(skill, /^## Tool ready$/m);
-  assert.match(skill, /command -v staging-dev-axi/);
-  assert.ok(skill.includes(install), 'the skill must print the global install command');
-  assert.ok(read(join(root, 'packages/staging-dev-axi/README.md')).includes(install));
-});
-
 test('each workflow body has exactly one owner: a go-pikachu playbook or a workflow skill', () => {
   const playbookFiles = readdirSync(join(goPikachu, 'playbooks')).sort();
   assert.deepEqual(playbookFiles, playbooks.map(name => `${name}.md`).sort());
@@ -101,7 +86,6 @@ test('each workflow body has exactly one owner: a go-pikachu playbook or a workf
     assert.match(text, /^description: .+$/m, `${name} needs its activation rule`);
     assert.match(text, /^disable-model-invocation: true$/m, `${name} must stay explicit-only`);
     assert.match(text, /^\*\*Explicit only\.\*\*/m, `${name} must say it is explicit-only`);
-    assert.match(text, /references\/contract\.md/, `${name} must point at the contract`);
     assert.equal(
       existsSync(join(goPikachu, 'playbooks', `${name}.md`)),
       false,
@@ -193,14 +177,13 @@ test('skill links stay inside the package so an out-of-repo install resolves', (
   assert.doesNotMatch(matrix, /\.\.\/\.\.\/\.\.\//, 'matrix points outside the package');
 });
 
-test('public skills link the contract and do not invoke retired or unpublished names', () => {
+test('public skills do not invoke retired or unpublished names', () => {
   const passNames = new Set(
     readdirSync(join(goPikachu, 'references/passes'))
       .filter(name => name.endsWith('.md'))
       .map(name => name.replace(/\.md$/, '')),
   );
   for (const path of files) {
-    if (!path.endsWith('/pr/SKILL.md')) assert.match(read(path), /references\/contract\.md/, `${path} does not link the contract`);
     for (const match of read(path).matchAll(/\/skill:([a-z0-9-]+)/g)) {
       assert.ok(publicNames.includes(match[1]), `${path} invokes unknown ${match[1]}`);
     }

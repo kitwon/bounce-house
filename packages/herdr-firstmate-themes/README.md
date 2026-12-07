@@ -2,15 +2,18 @@
 
 A complete low-saturation **Ayu Calm (Light & Dark)** pixel-art layout and mod suite for **Herdr App (`herdr-app` + `herdr-core` / `hc`)** and **Firstmate**, built around **Neovim** terminal splits, **remote SSH machines**, **Firstmate space priority**, and **native Herdr window controls & drag-and-drop**.
 
+This folder is `packages/herdr-firstmate-themes`. It is installed by its own script, not by Pi.
+
 ---
 
 ## Quick Install
 
-```bash
-unzip firstmate-herdr-pixel-pack-v2.zip
-cd firstmate-herdr-pixel-pack-v2
+Launch Herdr once before installing, so its built-in Files and Changes mods exist. Then run:
 
-# Copies themes, layout, and mods into ~/.config/herdr-app (and optional Neovim colorscheme + layout keys)
+```bash
+cd packages/herdr-firstmate-themes
+
+# Copies themes, layout, font, and mods into ~/.config/herdr-app (and optional Neovim colorscheme + layout keys)
 ./install.sh --with-nvim --with-keys
 
 # Verify mods in QuickJS sandbox & activate the layout
@@ -52,45 +55,34 @@ herdr-app do layout.switch '{"name":"firstmate-pixel"}'
 ## Package Structure
 
 ```text
-firstmate-herdr-pixel-pack-v2/
-├── README.md                              # Setup + Agent Handoff Architecture Guide
-├── install.sh                             # Copies assets & runs `herdr-app check`
-├── uninstall.sh                           # Clean removal script
+herdr-firstmate-themes/
+├── README.md
+├── install.sh                             # Copies assets, generates fm-data main.js + fm-changes, runs `herdr-app check`
+├── uninstall.sh
 ├── themes/
 │   ├── ayu-pixel-dark.json                # Low-saturation Ayu Calm Dark (#1c212b)
 │   └── ayu-pixel-light.json               # Low-saturation Ayu Calm Light (#f7f6f2)
 ├── layouts/
 │   ├── firstmate-pixel.json               # Root column/row/stack layout with native tabs/panes/spaces
 │   └── firstmate-pixel.svg                # Layout thumbnail for Herdr Settings -> Look
+├── fonts/
+│   └── DepartureMono-Regular.otf          # Bundled terminal font
 ├── mods/
-│   ├── fm-crew/
-│   │   ├── mod.json                       # Manifest
-│   │   ├── shared.js                      # Theme-safe palette, SSH helpers, Firstmate space detector
-│   │   ├── sprites.js                     # GPUI RLE scanline Captain Calico & 6 Crew Coats (Light/Dark)
-│   │   └── main.js                        # Quarterdeck top-bar + Priority Firstmate/Common Roster
-│   ├── fm-bearings/
-│   │   ├── mod.json
-│   │   └── main.js                        # Mod 2: Local/SSH /bearings + PRs + Common Workspace fallback
-│   └── fm-data/
-│       ├── mod.json
-│       ├── changes.awk                    # Adapts the installed Herdr Changes mod
-│       ├── native.awk                     # Adapts the installed Herdr Files mod
-│       └── scope.js                       # Selects the workspace folder, FM_HOME, or crew task data folder
-│   └── fm-prefix/
-│       ├── mod.json                       # Herdr TUI Prefix overlay manifest
-│       ├── keymap.js                      # Pure prefix & resize-mode keymap resolver
-│       └── main.js                        # Ctrl+B prefix & resize mode popup view
-│   └── fm-inspector/
-│       ├── mod.json                       # Floating inspector drawer manifest
-│       ├── drawer.js                      # Pure drawer state machine & slide motion params
-│       └── main.js                        # Right-edge sliding overlay over main pane
+│   ├── fm-crew/                           # Quarterdeck top bar, roster, pixel cats
+│   ├── fm-bearings/                       # Bearings panel, PRs, Common Workspace fallback
+│   ├── fm-data/                           # mod.json, native.awk, changes.awk, scope.js, shared.js
+│   ├── fm-prefix/                         # Ctrl+B prefix popup and resize mode
+│   └── fm-inspector/                      # Right-edge sliding drawer
 ├── config/
 │   └── keys.layout-firstmate-pixel.json   # Layout-scoped shortcuts (`layout:firstmate-pixel`)
-├── nvim/
-│   └── colors/ayu-pixel-calm.lua          # Companion Neovim Light/Dark colorscheme
-└── preview/
-    └── sprite_contrast_sheet.html         # Browser preview of v2 Captain & Crew matrices
+├── nvim/colors/ayu-pixel-calm.lua         # Companion Neovim Light/Dark colorscheme
+├── preview/sprite_contrast_sheet.html     # Browser preview of Captain and Crew matrices
+└── tests/
+    ├── unit-check.mjs                     # Pure helpers and asset invariants
+    └── e2e-herdr-app.sh                   # Live app check, needs a running Herdr
 ```
+
+`install.sh` generates `~/.config/herdr-app/mods/fm-data/main.js` from `native.awk` and the whole `fm-changes/` mod from `changes.awk`. Those paths exist only after install, not in this source tree.
 
 ---
 
@@ -114,6 +106,8 @@ Before editing any file in this package, **read `~/.config/herdr-app/AGENTS.md`,
 ### 3. Verification Workflow After Any Change
 ```bash
 ./install.sh
+node --test tests/unit-check.mjs
+./tests/e2e-herdr-app.sh          # needs a running herdr-app
 herdr-app check ~/.config/herdr-app/mods/fm-crew
 herdr-app check ~/.config/herdr-app/mods/fm-bearings
 herdr-app check ~/.config/herdr-app/mods/fm-data

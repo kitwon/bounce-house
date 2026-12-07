@@ -90,34 +90,6 @@ test('storefront input check blocks each service and does not apply', () => {
   assert.doesNotMatch(lesPlan.plan.commands.join('\n'), /staging-dev-axi (sync|upload)/);
 });
 
-test('the project .pi settings load the package skills without loading extension code', async () => {
-  const settings = JSON.parse(readFileSync(join(root, '.pi/settings.json'), 'utf8'));
-  const { DefaultPackageManager } = await import(pathToFileURL(join(piRoot, 'package-manager.js')).href);
-  const manager = new DefaultPackageManager({
-    cwd: root,
-    agentDir: mkdtempSync(join(tmpdir(), 'bh-agent-')),
-    settingsManager: {
-      getGlobalSettings: () => ({ packages: [] }),
-      getProjectSettings: () => settings,
-      isProjectTrusted: () => true,
-    },
-  });
-  const resolved = await manager.resolve();
-  assert.deepEqual(resolved.installFailures, []);
-  assert.deepEqual(settings.packages, ['../packages/pikachu-mode', '../packages/staging-dev-axi']);
-  const repo = root.replace(/\/$/, '');
-  const inside = path => path.startsWith(`${repo}/`) && path.slice(repo.length + 1);
-  assert.deepEqual(resolved.extensions.map(item => inside(item.path)).filter(Boolean), [], 'project discovery loads no extension code');
-  const nameOf = item => readFileSync(item.path, 'utf8').match(/^name: (.+)$/m)[1];
-  const names = resolved.skills.filter(item => inside(item.path)).map(nameOf);
-  const shadowing = new Set(resolved.skills.filter(item => !inside(item.path)).map(nameOf));
-  assert.equal(new Set(names).size, names.length, 'no skill loads twice');
-  for (const name of names) assert.ok([...workflowNames, 'staging-dev-axi'].includes(name), `${name} is not a package skill`);
-  for (const name of [...workflowNames, 'staging-dev-axi']) {
-    assert.ok(names.includes(name) || shadowing.has(name), `${name} missing without a shadowing user skill`);
-  }
-});
-
 test('LES runner blocks missing input before any process start', () => {
   const result = spawnSync('bash', [join(root, 'packages/pikachu-mode/skills/verify-storefront-page/les/scripts/run.sh')], {
     encoding: 'utf8',

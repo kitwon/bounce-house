@@ -59,7 +59,7 @@ These keep scripts, helpers, or service paths of their own and stay published sk
 | generate-widget-test-page | `../generate-widget-test-page/SKILL.md` | Inferred when the request creates, updates, resets, or populates a Page Builder widget test page | `rt-generate-widget-test-page` |
 | show-me-your-work | `../show-me-your-work/SKILL.md` | Inferred for long-running, unattended, autonomous, or multi-phase work, or work a human reviews after stepping away. Not every task | `rt-show-me-your-work` |
 
-`staging-dev-axi` publishes from its own package in this repository, so no row here carries a path for it: load it by the skill name it ships under. A path would only resolve inside this monorepo, and would dangle in any other install.
+`staging-dev-axi` ships in its own package, not this one. When it is installed, load it by the skill name it ships under. No row here carries a path, because a path would dangle outside this package.
 
 ## Passes and references
 
@@ -98,6 +98,6 @@ A pass is a scoped body, not a playbook and not a `/skill:` command. It loads wh
 
 Reachability is proven by `tests/skills.test.mjs`, `tests/intent-routing.test.mjs`, and `tests/discovery.test.mjs`: the table matches the files on disk and Pi discovers those skills. They do not prove a model followed the branch.
 
-Under stock `no-mistakes v1.106.1` (`5732d1e`), `.no-mistakes.yaml` `test.instructions` and `review.path_instructions` are read from the trusted default branch (`origin/main`), `test.instructions` reaches Test evidence and repair turns, and `review.path_instructions` reaches the Review reviewer turn only on matching changed paths (not the Review fixer turn or unmatched paths).
+Under stock `no-mistakes v1.106.1` (`5732d1e`), a host repository's `.no-mistakes.yaml` supplies `test.instructions` and `review.path_instructions` from the trusted default branch (`origin/main`), `test.instructions` reaches Test evidence and repair turns, and `review.path_instructions` reaches the Review reviewer turn only on matching changed paths (not the Review fixer turn or unmatched paths).
 
 Live external surfaces are not covered by this matrix. `verify-storefront-page` live drives, `staging-dev-axi` against real staging, `ios-safari-debugging` against a real device, and `generate-widget-test-page` against a live merchant each need their own carried inputs and authorization.

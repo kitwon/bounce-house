@@ -1,63 +1,25 @@
 # Bounce House
 
-Agent skills and small tooling packages. The repository root is a workspace container, not a Pi package: install individual packages under `packages/` to load their skills and extensions in Pi. Running Pi in this repository loads `packages/pikachu-mode` and `packages/staging-dev-axi` through [.pi/settings.json](.pi/settings.json).
+Agent skills and small tooling packages. The repository root is a workspace container, not a Pi package. Install individual packages under `packages/` to load their skills and extensions in Pi.
 
 ## Contents
 
 | Location | Purpose |
 | --- | --- |
-| [package.json](package.json) | Root workspace manifest and `staging-dev-axi` bin (loads zero Pi skills at the root) |
-| [.pi/settings.json](.pi/settings.json) | Project Pi config: loads `packages/pikachu-mode` and `packages/staging-dev-axi` while running Pi in this repository |
-| [.no-mistakes.yaml](.no-mistakes.yaml) | Bounded `no-mistakes` pilot configuration (`test.instructions` and `review.path_instructions`) |
-| [packages/pikachu-mode/skills/go-pikachu](packages/pikachu-mode/skills/go-pikachu/SKILL.md) | The one workflow entry. Reads the request, resolves standalone or managed mode, reads the matching playbook, and loads why, how, tdd, or technical-writing when that branch applies |
-| [packages/pikachu-mode/skills/go-pikachu/playbooks](packages/pikachu-mode/skills/go-pikachu/playbooks) | The workflow bodies: bug-fix, feature, investigation, and the rest |
-| `packages/pikachu-mode/skills/<name>/SKILL.md` | Workflow skills: how, why, tdd, technical-writing, create-verification-skill, maintain-verification-skill |
-| [packages/pikachu-mode/skills/go-pikachu/references](packages/pikachu-mode/skills/go-pikachu/references/contract.md) | The authority contract, standalone/managed boundaries, and the scoped passes |
-| [packages/pikachu-mode/skills/go-pikachu/matrix.md](packages/pikachu-mode/skills/go-pikachu/matrix.md) | Activation table: every playbook, workflow skill, pass, worker brief, and retained skill, its rule, and its evidence case |
-| [packages/pikachu-mode/skills/verify-storefront-page](packages/pikachu-mode/skills/verify-storefront-page/SKILL.md) | Storefront verification for Shop templates, LES themes, and section widgets shared across themes |
-| [packages/pikachu-mode/skills/principle-custom-layout-merchant](packages/pikachu-mode/skills/principle-custom-layout-merchant/SKILL.md) | Custom-layout (layout-engine) merchant triage before a Shop storefront edit |
-| [packages/pikachu-mode/skills/principle-experience-first](packages/pikachu-mode/skills/principle-experience-first/SKILL.md) | Product, UX, or feature-scope tradeoff: choose user delight over implementation convenience |
-| [packages/pikachu-mode/skills/principle-prove-it-works](packages/pikachu-mode/skills/principle-prove-it-works/SKILL.md) | After a task, before done: check the real artifact, not a proxy |
-| [packages/pikachu-mode/skills/knock-off](packages/pikachu-mode/skills/knock-off/SKILL.md) | Check another worker's evidence package and PR body: `scripts/check-evidence.mjs` decides the facts, the agent judges the claims |
-| [packages/pikachu-mode/skills/deslop](packages/pikachu-mode/skills/deslop/SKILL.md) | Remove AI-generated slop from the branch diff before review |
-| [packages/pikachu-mode/skills/ios-safari-debugging](packages/pikachu-mode/skills/ios-safari-debugging/SKILL.md) | Safari debugging on iOS devices and simulators |
-| [packages/pikachu-mode/skills/generate-widget-test-page](packages/pikachu-mode/skills/generate-widget-test-page/SKILL.md) | Page Builder widget test pages: reuse, schema-backed payloads, save, publish, and storefront proof |
-| [packages/pikachu-mode/skills/show-me-your-work](packages/pikachu-mode/skills/show-me-your-work/SKILL.md) | Decision trail for long-running, unattended, or multi-phase work a human reviews after stepping away |
-| [packages/staging-dev-axi](packages/staging-dev-axi/README.md) | Staging CLI and its public skill |
+| [package.json](package.json) | Workspace manifest and development scripts. The root publishes no Pi skills or extension code. |
+| [packages/pikachu-mode](packages/pikachu-mode/README.md) | Pi skill package: the `go-pikachu` workflow entry, ten playbooks, six explicit workflow skills, retained companions, and 25 principle skills. |
+| [packages/pikachu-mode/skills/go-pikachu](packages/pikachu-mode/skills/go-pikachu/SKILL.md) | The one workflow entry. Reads the request, resolves standalone or managed mode, and selects a playbook or workflow skill. |
+| [packages/pikachu-mode/skills/go-pikachu/playbooks](packages/pikachu-mode/skills/go-pikachu/playbooks) | The workflow bodies: bug-fix, feature, investigation, and the other seven. |
+| `packages/pikachu-mode/skills/<name>/SKILL.md` | Every published skill: workflow skills, retained companions, and principles. |
+| [packages/pikachu-mode/skills/go-pikachu/references](packages/pikachu-mode/skills/go-pikachu/references/contract.md) | The authority contract, standalone and managed boundaries, and the scoped passes. |
+| [packages/pikachu-mode/skills/go-pikachu/matrix.md](packages/pikachu-mode/skills/go-pikachu/matrix.md) | Activation table: every playbook, skill, pass, and worker brief with its rule and evidence case. |
+| [packages/pi-tool-call-tidy](packages/pi-tool-call-tidy/README.md) | Pi TUI extension that folds tool calls into one-line rows. Loaded only when installed. |
+| [packages/herdr-firstmate-themes](packages/herdr-firstmate-themes/README.md) | Herdr App theme pack with Ayu Calm light and dark themes, a pixel layout, mods, and a Neovim colorscheme. Installed with its own script. |
+| [tests](tests) | Structure, routing, discovery, and evidence-check tests for the workflow package. |
+
+The `go-pikachu` entry is user-invoked (`disable-model-invocation: true`), so it adds no always-loaded description. A request selects one playbook or workflow skill. The six workflow skills are `how`, `why`, `tdd`, `technical-writing`, `create-verification-skill`, and `maintain-verification-skill`; each loads only when the request or the selected body names it. `principle-custom-layout-merchant`, `principle-experience-first`, and `principle-prove-it-works` are the principles this distribution surfaces directly.
 
 Synced from upstream `pstack` (`93b916d4a1e806507e22f4716b352fa91f2b227e`) under `packages/pikachu-mode`; the committed Safari, storefront, and PR companions are retained.
-
-The root package is not a Pi package: installing it elsewhere loads no skills. Point Pi at `packages/<name>` instead.
-
-## Run Pi in this repository
-
-Requires an installed Pi CLI. Checked against Pi 1.5.2. Grant project trust when Pi asks.
-
-```sh
-pi
-```
-
-`.pi/settings.json` is committed, so nothing else is installed. `/reload` refreshes a session after edits. A package moved or added under `packages/` needs its own entry there; the discovery check enforces that.
-
-## Install the staging CLI globally
-
-The `staging-dev-axi` skill checks for its executable first and asks for this command when it is missing:
-
-```sh
-pnpm add --global git+ssh://git@ssh.bitbucket.org/starlinglabs/bounce-house.git
-staging-dev-axi --version
-```
-
-## Load individual packages
-
-Point Pi at the package directory you want to load:
-
-```sh
-pi install /absolute/path/to/bounce-house/packages/pikachu-mode --local
-pi install /absolute/path/to/bounce-house/packages/staging-dev-axi --local
-```
-
-Install `packages/pi-tool-call-tidy` the same way to load its extension.
 
 ## Quick start
 
@@ -69,20 +31,42 @@ Install `packages/pi-tool-call-tidy` the same way to load its extension.
 /skill:go-pikachu Plan storefront page proof for the changed Shop templates. Do not apply a staging write.
 ```
 
-`go-pikachu` is user-invoked (`disable-model-invocation: true`), so it adds no always-loaded description. One request selects one workflow body. In standalone mode, the implementer delegates bounded slices and independent verification/review via `worker.md` (or records `serial` execution when no child runner is authorized). In `no-mistakes` managed mode, the implementer runs focused development checks, defers enabled `no-mistakes` Test and Review passes, and `no-mistakes` Test and Review each enter through `go-pikachu` in their assigned gate role without recursive pipeline invocation.
+In standalone mode, the implementer delegates bounded slices and independent verification or review through `worker.md`, or records serial execution when no child runner is authorized.
 
 Firstmate starts both prove-it-works roles with `/go-pikachu <result.md path>`. The implementer fills Why, How, and Evidences. The reviewer checks the assigned proof snapshot and appends a round under Reviewer verdict. Firstmate owns fleet allocation, status, publishing, and merge unless the brief assigns PR authoring.
+
+## Install a package
+
+Requires an installed Pi CLI. Checked against Pi 1.8.0.
+
+```sh
+pi install /absolute/path/to/bounce-house/packages/pikachu-mode --local
+pi install /absolute/path/to/bounce-house/packages/pi-tool-call-tidy --local
+```
+
+`--local` writes the entry to `.pi/settings.json` in the current directory. Without it, Pi installs the package for the user. This repository commits no project Pi config, so running `pi` here loads nothing extra. `/reload` refreshes a session after edits.
+
+The Herdr pack is not a Pi package. Launch Herdr once so its built-in Files and Changes mods exist, then install from the package folder:
+
+```sh
+cd packages/herdr-firstmate-themes
+./install.sh --with-nvim --with-keys
+```
+
+Full options and verification steps are in the [Herdr pack README](packages/herdr-firstmate-themes/README.md).
 
 ## Development checks
 
 ```sh
-node --test tests/skills.test.mjs tests/discovery.test.mjs tests/intent-routing.test.mjs tests/knock-off.test.mjs
+pnpm test
 ```
 
-The checks cover the manifest, one published name per skill, the playbook and workflow-skill split, the activation matrix against the published set, link targets from every documented path, and Pi's own package loader. Loader output is discovery evidence, not a model run.
+Or run each suite on its own:
 
-## What the checks prove, and what they do not
+```sh
+node --test tests/*.mjs
+node --test packages/pi-tool-call-tidy/test/*.test.ts
+node --test packages/herdr-firstmate-themes/tests/unit-check.mjs
+```
 
-- **Static and discovery checks prove structure:** Pi discovers 41 skills from `packages/pikachu-mode` (the entry, workflow skills, retained companions, the 24 upstream principle skills, and `principle-custom-layout-merchant`) plus `staging-dev-axi` from `packages/staging-dev-axi`, and zero skills from the repository root. The ten workflow bodies are playbooks, not skills. Every documented link resolves. The matrix maps every entry to a rule and a case.
-- **These checks do not run a model.** A live `/skill:go-pikachu` transcript is outside this package.
-- **Neither proves live services.** Staging uploads, LES runs, Safari device control and storefront page passes still need their own carried inputs and authorization.
+The checks prove structure. Pi discovers 41 skills from `packages/pikachu-mode` and none from the repository root. The ten workflow bodies are playbooks, not skills. Every documented link resolves. The activation matrix maps every entry to a rule and a case. The evidence checker accepts and rejects its fixtures. The checks do not run a model, so a live `/skill:go-pikachu` transcript is outside them. Staging uploads, LES runs, Safari device control, and merchant page passes still need their own carried inputs and authorization.
