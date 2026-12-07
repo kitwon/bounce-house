@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Firstmate x Herdr v2 — Pixel Cat Contrast Sheet</title>
+<style>
+  body { margin: 0; padding: 24px; background: #161a22; color: #c7ccd6; font-family: ui-monospace, "JetBrains Mono", monospace; }
+  h1 { font-size: 16px; margin: 0 0 6px; color: #d4a66a; }
+  p  { font-size: 12px; color: #7a8699; margin: 0 0 18px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .panel { border: 1px solid; padding: 16px; }
+  .dark  { background: #1c212b; border-color: #2d3544; color: #c7ccd6; }
+  .light { background: #f7f6f2; border-color: #cfccc0; color: #424a57; }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+  .card { border: 1px solid rgba(128,128,128,0.3); padding: 10px; display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 102px; }
+  .lbl { font-size: 10px; text-align: center; opacity: 0.85; }
+  svg { image-rendering: pixelated; }
+</style>
+</head>
+<body>
+  <h1>FIRSTMATE x HERDR v2 // GPUI SCANLINE PIXEL CAT SHEET</h1>
+  <p>Standalone preview of the exact v2 GPUI pixel grids across Ayu Calm Dark (#1c212b) and Ayu Calm Light (#f7f6f2).</p>
+  <div class="grid">
+    <div class="panel dark"><strong>AYU PIXEL DARK (#1c212b)</strong><div class="row" id="d-cap"></div><div class="row" id="d-crew"></div></div>
+    <div class="panel light"><strong>AYU PIXEL LIGHT (#f7f6f2)</strong><div class="row" id="l-cap"></div><div class="row" id="l-crew"></div></div>
+  </div>
+  <script>
+    const CREW_COATS = [
+      { id: "tabby",   name: "Orange Tabby",    dark: ["#de9e57", "#a36324", "#f5efe6", "#f5cfa0"], light: ["#d18b41", "#8c4f19", "#faf7f2", "#262c38"] },
+      { id: "tuxedo",  name: "Tuxedo",          dark: ["#3d4759", "#262d3a", "#f5f4f0", "#8597b5"], light: ["#2f3644", "#1d222b", "#ffffff", "#1b2029"] },
+      { id: "silver",  name: "Silver Mackerel", dark: ["#9aa6b8", "#616d80", "#eef1f6", "#cfd8e6"], light: ["#8390a3", "#4c5666", "#f7f9fc", "#262c38"] },
+      { id: "siamese", name: "Siamese Seal",    dark: ["#e6dcc8", "#5e4c41", "#f7f2e8", "#fff8eb"], light: ["#dfd2ba", "#4a3a31", "#fcf9f2", "#262c38"] },
+      { id: "tortie",  name: "Tortoiseshell",   dark: ["#524948", "#d6924f", "#e6d2b5", "#998c88"], light: ["#3d3635", "#c47d39", "#f0e1c9", "#231f1e"] },
+      { id: "cream",   name: "Cream Point",     dark: ["#ebd4aa", "#c7a36b", "#faf6ed", "#fff6e3"], light: ["#dec18e", "#a88248", "#fffdf9", "#262c38"] }
+    ];
+
+    function matrixToSvg(rows, colors, scale) {
+      const h = rows.length, w = rows[0].length;
+      let rects = "";
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const c = colors[rows[y][x]];
+          if (c) rects += `<rect x="${x}" y="${y}" width="1" height="1" fill="${c}"/>`;
+        }
+      }
+      return `<svg width="${w*scale}" height="${h*scale}" viewBox="0 0 ${w} ${h}" shape-rendering="crispEdges">${rects}</svg>`;
+    }
+
+    function captainSvg(mode, dark, frame) {
+      const colors = {
+        K: dark ? "#11151d" : "#262c38", R: dark ? "#7689a6" : "#262c38",
+        W: dark ? "#f4f2ed" : "#ffffff", S: dark ? "#dbd8cf" : "#e6e3da",
+        B: dark ? "#323a4a" : "#262c38", Y: dark ? "#deaa64" : "#cc8f41",
+        P: "#db8580", M: "#667080", N: dark ? "#3b4b63" : "#304057",
+        G: "#e3b368", E: dark ? "#8ec77d" : "#4d8540", C: "#c46862", H: "#73a7c4"
+      };
+      const eyeTop = mode === "afk" ? "...RWWWWWWWWWWWWWWK..." : mode === "quiet" ? "..HHWWEKWWWWWWEKWWHH.." : "...RWWEKWWWWWWEKWWK...";
+      const eyeBot = mode === "afk" ? "...RWWKKKWWWWKKKWWK..." : mode === "quiet" ? "..HHWWEKWWWWWWEKWWHH.." : "...RWWEKWWWWWWEKWWK...";
+      const row13 = frame % 2 === 0 ? "....KWWBBWWWWWWYYK.KK." : "....KWWBBWWWWWWYYK..KK";
+      const rows = [
+        "...RK...NNNNNN...KK...",
+        "..RBBK..NNGGNN..KYYK..",
+        "..KBPK..KKKKKK..KPYK..",
+        "..KBBPKKKKKKKKKKPYYK..",
+        "...RBBBBWWWWWWYYYYK...",
+        "...RBBBWWWWWWWWYYYK...",
+        eyeTop, eyeBot,
+        ".R.RWWWWWWPPWWWWWWK.R.",
+        "...RWWWWMMSSMMWWWWK...",
+        ".R..KWWWWWWWWWWWWK..R.",
+        ".....KCCCCCCCCCCK.....",
+        "....KWWBBWWWWGGYYK....",
+        row13,
+        "....KWWBWWWWWWYYYK.KYK",
+        "....KWWWWWWWWWWWWKKBK.",
+        "....KWWWK....KWWWK....",
+        "....KKKKK....KKKKK...."
+      ];
+      return matrixToSvg(rows, colors, 3);
+    }
+
+    function crewSvg(coat, state, dark, frame) {
+      const [base, patch, belly, rim] = dark ? coat.dark : coat.light;
+      const colors = { K: dark ? "#11151d" : "#262c38", R: rim, M: base, D: patch, W: belly, P: "#db8580", E: dark ? "#9be082" : "#3f7a32", A: "#e3b368", T: "#73a7c4", G: "#8eb379", V: "#a88ec2" };
+      const row0 = state === "blocked" ? ".RK......KK..AA." : ".RK......KK.....";
+      const row1 = state === "blocked" ? "RDMK....KMDK.AA." : "RDMK....KMDK....";
+      const eyeRow = state === "idle" ? "RMMKKMMMMKKMK..." : state === "blocked" ? "RMEKMMMMKEMK.AA." : "RMEKMMMMKEMK....";
+      const noseRow = state === "blocked" ? (frame % 2 === 0 ? "KMMWWPPPPWWAA..." : "RMMWWPPPPWWAA...") : "RMMWWPPPPWWMK...";
+      const tailRow = frame % 2 === 0 ? ".KMMWWWWWWMMKKDK" : ".KMMWWWWWWMMK.KD";
+      const pawRow = state === "ship_working" ? (frame % 2 === 0 ? ".KWWK....KMMK..." : ".KMMK....KWWK...") : ".KWWK....KWWK...";
+      let propTop = ".KKKK....KKKK...", propBot = "................";
+      if (state === "ship_working") { propTop = ".KTTTTTTTTTTTTK."; propBot = ".KKKKKKKKKKKKKK."; }
+      else if (state === "scout_working") { propTop = frame % 2 === 0 ? ".KKKK..KTTTTTTK." : ".KKKK...KTTTTTTK"; propBot = ".K..K...KKKKKK.."; }
+      else if (state === "done") { propTop = ".KKKK...KGGGGGK."; propBot = "........KGGGGK.."; }
+      else if (state === "pr_wait") { propTop = ".KKKK...KVVVVVK."; propBot = "........KVVVVK.."; }
+      else if (state === "blocked") { propTop = ".KKKK....KKKKAA."; }
+      return matrixToSvg([row0, row1, "KDMPKKKKKPMDK...", "RMMMMDDDMMMMK...", eyeRow, noseRow, "KMMMMWWWWMMMMK..", ".KMMWWWWWWMMK...", ".KMDDWWWWDDMK.K.", tailRow, ".KMWWWWWWWWMKKK.", pawRow, propTop, propBot], colors, 3);
+    }
+
+    const states = ["ship_working", "scout_working", "blocked", "pr_wait", "done", "idle"];
+    let frame = 0;
+    function draw() {
+      for (const [pfx, dark] of [["d", true], ["l", false]]) {
+        document.getElementById(`${pfx}-cap`).innerHTML = ["attended", "quiet", "afk"].map(m =>
+          `<div class="card">${captainSvg(m, dark, frame)}<div class="lbl">CAPTAIN /${m.toUpperCase()}</div></div>`
+        ).join("");
+        document.getElementById(`${pfx}-crew`).innerHTML = CREW_COATS.map((c, i) =>
+          `<div class="card">${crewSvg(c, states[i], dark, frame)}<div class="lbl">${c.name}<br/>[${states[i]}]</div></div>`
+        ).join("");
+      }
+    }
+    draw();
+    setInterval(() => { frame = (frame + 1) % 2; draw(); }, 850);
+  </script>
+</body>
+</html>

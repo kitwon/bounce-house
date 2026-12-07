@@ -1,0 +1,16 @@
+{
+  "layout:firstmate-pixel": {
+    "cmd-r": "fm-crew.inspector-toggle",
+    "cmd-n": "fm-crew.new-common-space",
+    "ctrl-b": "mod.open:fm-prefix",
+    "ctrl-shift-b": "fm-crew.inspector-toggle",
+    "ctrl-shift-e": {
+      "command": "layout.toggle",
+      "args": {
+        "id": "sidebar"
+      }
+    },
+    "ctrl-shift-d": "fm-crew.inspector-data",
+    "ctrl-shift-r": "fm-crew.inspector-bearings"
+  }
+}

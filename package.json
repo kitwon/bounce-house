@@ -1,0 +1,40 @@
+{
+  "name": "bounce-house",
+  "version": "1.0.0",
+  "description": "Pi skill collection and tooling, including the simple Go Pikachu workflow",
+  "scripts": {
+    "test": "node --test packages/pi-tool-call-tidy/test/*.test.ts packages/pi-open-file/test/*.test.ts packages/staging-dev-axi/test/*.test.js tests/skills.test.mjs tests/discovery.test.mjs tests/intent-routing.test.mjs tests/knock-off.test.mjs",
+    "test:workflow": "node --test tests/skills.test.mjs tests/discovery.test.mjs tests/intent-routing.test.mjs tests/knock-off.test.mjs",
+    "test:staging-dev-axi": "node --test packages/staging-dev-axi/test/*.test.js",
+    "lint": "oxlint packages/staging-dev-axi",
+    "format": "oxfmt packages/staging-dev-axi",
+    "format:check": "oxfmt --check packages/staging-dev-axi"
+  },
+  "keywords": [
+    "pi-package"
+  ],
+  "bin": {
+    "staging-dev-axi": "./packages/staging-dev-axi/bin/staging-dev-axi.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "peerDependencies": {
+    "@earendil-works/pi-ai": "*",
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-tui": "*"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.10.1",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.10.1",
+  "type": "module",
+  "devDependencies": {
+    "oxfmt": "0.73.0",
+    "oxlint": "1.88.0",
+    "vitest": "4.1.10"
+  }
+}

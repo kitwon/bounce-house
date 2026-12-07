@@ -1,0 +1,145 @@
+{
+  "id": "root",
+  "type": "row",
+  "titlebar": "none",
+  "preview": "layouts/firstmate-pixel.svg",
+  "traffic_lights": [
+    12,
+    11
+  ],
+  "theme": {
+    "light": "ayu-pixel-light",
+    "dark": "ayu-pixel-dark"
+  },
+  "background": "canvas",
+  "terminal_line_height": 1.12,
+  "terminal_padding": [
+    8,
+    10
+  ],
+  "divider": {
+    "width": 1,
+    "color": "#00000000",
+    "hover": "accent"
+  },
+  "children": [
+    {
+      "id": "sidebar",
+      "type": "column",
+      "size": {
+        "px": 280
+      },
+      "min": 195,
+      "max": 380,
+      "children": [
+        {
+          "id": "sidebar-top",
+          "type": "block",
+          "size": {
+            "px": 124
+          },
+          "window_drag": true,
+          "content": {
+            "mod": "fm-crew",
+            "props": {
+              "role": "sidebar-top"
+            }
+          }
+        },
+        {
+          "id": "crew-priority-roster",
+          "type": "block",
+          "size": {
+            "weight": 1
+          },
+          "min": 140,
+          "content": {
+            "mod": "fm-crew",
+            "props": {
+              "role": "roster"
+            }
+          }
+        },
+        {
+          "id": "sidebar-footer",
+          "type": "block",
+          "size": {
+            "px": 72
+          },
+          "content": {
+            "mod": "fm-crew",
+            "props": {
+              "role": "sidebar-footer"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "center-workbench",
+      "type": "column",
+      "size": {
+        "weight": 1
+      },
+      "min": 360,
+      "children": [
+        {
+          "id": "tabs-bar",
+          "type": "block",
+          "size": {
+            "px": 38
+          },
+          "window_drag": true,
+          "content": {
+            "mod": "fm-crew",
+            "props": {
+              "role": "tabs"
+            }
+          }
+        },
+        {
+          "id": "active-workbench-panes",
+          "type": "block",
+          "size": {
+            "weight": 1
+          },
+          "floating": [
+            {
+              "id": "inspector-drawer",
+              "content": {
+                "mod": "fm-inspector"
+              },
+              "edge": "right",
+              "align": "center"
+            }
+          ],
+          "content": {
+            "tab": "active",
+            "pane": {
+              "gap": 4,
+              "radius": 0,
+              "background": "background",
+              "border": {
+                "width": 1,
+                "color": "#00000000"
+              },
+              "focus": {
+                "width": 1,
+                "color": "accent"
+              },
+              "header": {
+                "content": {
+                  "mod": "pane"
+                },
+                "height": 28,
+                "position": "top",
+                "reveal": "always"
+              },
+              "lone": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

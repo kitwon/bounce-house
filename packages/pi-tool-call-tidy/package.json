@@ -1,0 +1,22 @@
+{
+  "name": "@bh/pi-tool-call-tidy",
+  "version": "0.1.0",
+  "description": "Compact Pi tool rows: terminal background when collapsed, status icon, theme-token colours. Not enabled until installed on purpose.",
+  "keywords": [
+    "pi-package"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.ts"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-tui": "*"
+  },
+  "pi": {
+    "extensions": [
+      "./extensions/tool-call-tidy.ts"
+    ]
+  }
+}

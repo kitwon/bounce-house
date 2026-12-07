@@ -1,0 +1,10 @@
+{
+  "name": "go-pikachu",
+  "version": "1.0.0",
+  "description": "Minimal Go Pikachu: one entry, ten playbooks, and why, how, tdd, and technical-writing.",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "pi-package"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "title": "Bearings",
+  "place": "none",
+  "size": 348,
+  "palette": [
+    {
+      "title": "Bearings: Sync Firstmate & PR Status",
+      "command": "fm-bearings.sync-bearings"
+    }
+  ]
+}

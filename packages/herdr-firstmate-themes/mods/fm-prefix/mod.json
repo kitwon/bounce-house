@@ -1,0 +1,20 @@
+{
+  "title": "Herdr TUI Prefix",
+  "place": "none",
+  "overlay": {
+    "kind": "popup",
+    "at": "top",
+    "offset": 44,
+    "width": 580
+  },
+  "palette": [
+    {
+      "title": "Prefix: Enter Herdr TUI Prefix Mode (Ctrl+B)",
+      "command": "mod.open",
+      "args": {
+        "name": "fm-prefix"
+      },
+      "words": "tmux keybind chord prefix tui"
+    }
+  ]
+}

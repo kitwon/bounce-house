@@ -1,0 +1,35 @@
+{
+  "title": "Firstmate Crew & Helm",
+  "place": "none",
+  "size": 268,
+  "palette": [
+    {
+      "title": "Firstmate: Toggle Compact Crew Roster",
+      "command": "fm-crew.toggle-compact"
+    },
+    {
+      "title": "Firstmate: Toggle Cat Animations",
+      "command": "fm-crew.toggle-animate"
+    },
+    {
+      "title": "Inspector: Toggle Drawer",
+      "command": "fm-crew.inspector-toggle"
+    },
+    {
+      "title": "Inspector: Show Bearings",
+      "command": "fm-crew.inspector-bearings"
+    },
+    {
+      "title": "Inspector: Show FM Data / Files",
+      "command": "fm-crew.inspector-data"
+    },
+    {
+      "title": "Inspector: Show Changes",
+      "command": "fm-crew.inspector-changes"
+    },
+    {
+      "title": "Inspector: Sync Bearings & PRs",
+      "command": "fm-crew.inspector-sync"
+    }
+  ]
+}
